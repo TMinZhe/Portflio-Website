@@ -211,6 +211,7 @@ export type DemoKey =
   | "forecast-guide"
   | "shelf-guard"
   | "revenue-example"
+  | "profit-guide"
   | "ai-chat"
   | "ai-pipeline"
   | "ai-guardrails"
@@ -272,30 +273,49 @@ export type StoryDemo = {
   deepDive: string;
   /** Disclosure label, e.g. "Explore the technical mechanism". */
   advancedLabel: string;
+  /** Short name of the decision, shown above the breakdown. */
+  title: string;
+  /** Problem → naive approach and why it fails → my decision → edge cases → evidence. */
+  anatomy: { problem: string; naive: string; decision: string; edgeCases: string[]; evidence: string };
 };
+
+/** A built fact with a figure, and where the figure comes from. */
+export type SourcedFact = { value: string; label: string; source: string };
+
+/** A direction that is not built yet: the idea, why it matters, what already enables it. */
+export type VisionItem = { idea: string; why: string; enabledBy: string };
 
 /**
  * Plain-language layer for a case study. When present, the project page
- * renders six chapters (project, problem, platform, solution, engineering,
- * impact) and moves technical material into opt-in disclosures.
+ * renders the story arc (purpose, problem, solution, platform, outcome,
+ * vision, engineering, reflection) with technical depth behind disclosures.
  */
 export type CaseStudyStory = {
-  /** Three short "at a glance" cards in chapter 1. */
-  glance: { label: string; text: string }[];
-  /** What could go wrong, in plain words, under the problem. */
-  problemPoints: string[];
+  /** Two or three sentences: why the system matters to the business. */
+  purpose: string[];
+  /** What could go wrong, each with a short bold lead. */
+  problemPoints: { title: string; text: string }[];
   /** Media ids (from `walkthrough`) shown large in the tour; the rest go in a gallery. */
   tourFeatured: string[];
-  /** One-line purpose per screen, keyed by media id. */
+  /** One-line engineering point per screen, keyed by media id. */
   tourCaptions: Record<string, string>;
   solutionIntro: string;
   demos: StoryDemo[];
+  /** Real evidence only, each figure with its source. */
+  outcome: { facts: SourcedFact[]; why: string[]; measureNext: string[] };
+  visionIntro: string;
+  vision: VisionItem[];
   engineeringIntro: string;
-  /** Deep dive id shown under "Accurate financial reporting". */
-  financeDive?: string;
-  financeLead?: DemoKey;
+  /** Deep dive id and guided demo shown under the stale-snapshot disclosure. */
+  staleDive?: string;
+  staleLead?: DemoKey;
+  /** What the automated tests cover, and what they don't. */
+  testing: Feature[];
+  reflection: string[];
+  /** Closing call to action under the reflection. */
+  cta: string;
   /** Short chapter headings, keyed by chapter id. */
-  headings: Record<"project" | "problem" | "platform" | "solution" | "engineering" | "impact", string>;
+  headings: Record<"purpose" | "problem" | "solution" | "platform" | "outcome" | "vision" | "engineering" | "reflection", string>;
 };
 
 /** Six-chapter layout for an applied-AI case study: overview, problem, try it, how it works, engineering, impact. */
@@ -397,6 +417,8 @@ export type Project = {
   highlights?: string[];
   /** Hero facts replacing the default meta rows, e.g. Role, Client industry, Status. */
   facts?: { label: string; value: string }[];
+  /** Up to three proof figures in the hero, replacing the single outcome figure, with one source note. */
+  proof?: { stats: { value: string; label: string }[]; note: string };
   /** Homepage outcome line when there is no figure. */
   outcomeLine?: Text;
   /** Applied-AI six-chapter layout; see AiStory. */

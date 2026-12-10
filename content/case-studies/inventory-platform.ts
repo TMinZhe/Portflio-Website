@@ -4,22 +4,29 @@ import { projectImage } from "../media";
 /*
  * Inventory & Retail Operations Platform: the case-study content.
  *
- * Sources: the technical audit (Projects Audit/Inventory Replenishment Audit)
- * and the owner's confirmations of 2026-10-21:
- * - deployed in production and the business's main operational system;
- * - the owner developed most of the platform, including every commit on the
- *   forecast, outbox/queue, delta delivery, sync service, COGS and pricing code;
- *   a second contributor worked mainly on early UI and positions (June–July 2026);
- * - 13 stores is the current production scope and may be published;
+ * Sources: the private code audit of 2026-12-10 and the employer-style review
+ * of the same date (both kept out of git), plus the owner's confirmations:
+ * - the employer, Unistop Tech, may be named: in "Built at", the experience
+ *   link, and once in the body;
+ * - 13 stores may be published;
+ * - the owner wrote ~66% of the current code (git blame, counting the commits
+ *   made with the shared email), including all of the outbox, delta delivery,
+ *   forecast, guardrails, COGS, pricing, sales and backend tests. One other
+ *   engineer built the first version and the sync service core: never claim
+ *   the sync service, purchasing or stock adjustment as the owner's;
  * - production forecast constants are NOT published: the explorer uses demo values.
  *
- * Never publish: store names or locations, real products, prices or sales,
- * internal hosts or addresses, schema detail, or the security findings in the
- * audit (reported privately to the owner).
+ * Every number is from the audit: 14,807 sync cycles on 106 logged days
+ * (Jul–Dec 2026); 25.5% of 161,603 per-store sync attempts failed after
+ * retries (includes some test stores); 90 tests passing (84 backend + 6 sync);
+ * 39 permissions. Anything not built is in `story.vision` only.
  *
- * Screens: interface recreations with synthetic data (see `recreation` below),
- * pending the owner's approval. Raw captures of the live system stay in the
- * git-ignored "Project Screenshots" folder and are never published.
+ * Never publish: store names or locations, real products, vendors, prices or
+ * sales, internal hosts or addresses, credentials, schema detail, or the
+ * security findings in the audit.
+ *
+ * Screens: interface recreations with synthetic data, approved by the owner
+ * on 2026-10-22. Raw captures stay in the git-ignored "Project Screenshots" folder.
  */
 
 const SLUG = "inventory-replenishment";
@@ -54,125 +61,259 @@ export const inventoryPlatform: Project = {
   homeCard: {
     label: "Inventory platform",
     category: "Full-Stack Engineering / Distributed Systems",
-    headline: "Keeping retail operations reliable, even when stores go offline.",
-    summary: "Developed most of the functionality behind the business's primary production platform, integrating inventory, replenishment, purchasing and reporting across automated retail stores.",
-    proof: "The primary production operations platform, across 13 stores.",
+    headline: "Stock counts that stay right when one in four store syncs fails.",
+    summary:
+      "The back office for 13 unattended stores: forecasting, restocking and profit reporting, with stock deliveries that apply exactly once, even to a store that is offline.",
+    proof: "In production · 14,807 sync cycles over 106 days · ~66% of the code",
     tags: ["React", "Node.js", "MySQL"],
   },
 
   summary:
-    "The production platform a chain of automated retail stores runs on: warehouse stock, replenishment, purchasing and reporting, kept correct even when store databases go offline.",
-  headline: "Building reliable inventory operations across independently connected stores.",
-  homeHeadline: "Keeping retail operations reliable, even when stores go offline.",
+    "The back office for a network of unattended stores: forecasting, restocking, purchasing and profit reporting, built to stay correct when stores drop offline.",
+  headline: "13 unattended stores. Each keeps its own database. One in four syncs fails. Stock counts still can't be wrong.",
+  homeHeadline: "Stock counts that stay right when one in four store syncs fails.",
   builtLine:
-    "Developed the majority of a production retail management platform integrating warehouse inventory, purchasing, stock replenishment and operational reporting. Engineered statistical forecasting and offline-tolerant inventory synchronization across independently managed store databases.",
+    "Wrote about two-thirds of a production retail operations platform, including exactly-once stock delivery to offline stores, a stockout-corrected demand forecast and FIFO cost-of-goods reporting.",
   highlights: [
-    "Reliable stock delivery using durable queues, idempotent updates and retry handling.",
-    "Statistical replenishment forecasting with stockout correction and service-level safety stock.",
-    "Inventory integrity through live-stock verification, transactional reservations and concurrency safeguards.",
+    "Exactly-once stock delivery to offline stores, without a distributed transaction.",
+    "A demand forecast that corrects for the days a product was out of stock.",
+    "Profit reports at costs frozen on delivery, with refunds handled by what actually happened.",
   ],
-  outcomeLine: "Primary production operations platform used by the business.",
+  outcomeLine: "In production: 14,807 sync cycles over 106 logged days.",
   facts: [
-    { label: "Role", value: "AI Engineer · developed most of the platform" },
+    { label: "Role", value: "AI Engineer · wrote ~66% of the code" },
     { label: "Built at", value: "Unistop Tech" },
-    { label: "Role since", value: "May 2026 – present" },
-    { label: "Status", value: "In production · the business's main operations system" },
+    { label: "Status", value: "In production" },
   ],
-  technologies: ["React", "Node.js", "Express", "MySQL", "JavaScript", "Vite", "Tailwind CSS"],
+  proof: {
+    stats: [
+      { value: "13", label: "unattended stores" },
+      { value: "14,807", label: "sync cycles in 106 days" },
+      { value: "~25%", label: "of store syncs fail; stock stays correct anyway" },
+    ],
+    note: "Sync figures from the service's logs, Jul–Dec 2026. Failures are counted after retries and include some test stores.",
+  },
+  technologies: ["React", "Node.js", "Express", "MySQL", "Vite", "Tailwind CSS"],
 
   story: {
     headings: {
-      project: "The system a retail chain runs on.",
-      problem: "Every store keeps its own records, and any store can go offline.",
-      platform: "One place to run every store.",
-      solution: "Three problems, three guided demos.",
+      purpose: "Nobody is in the store. Every decision is made at head office.",
+      problem: "Three ways a stock count goes wrong.",
+      solution: "Three decisions that keep the numbers right.",
+      platform: "What each screen proves.",
+      outcome: "What's running today.",
+      vision: "Where this goes next.",
       engineering: "For engineers: how it fits together.",
-      impact: "From implementation to daily operations.",
+      reflection: "What I'd tell myself at the start.",
     },
-    glance: [
-      { label: "The challenge", text: "13 unattended stores, each with its own database, any of which can drop offline at any moment." },
-      {
-        label: "What I built",
-        text: "Most of the platform, including the restocking forecast, offline-safe deliveries to stores, warehouse and purchasing workflows, and financial reports.",
-      },
-      { label: "The outcome", text: "In production as the business's main operations system, used every day to run the stores." },
+    purpose: [
+      "Unistop Tech's stores run without staff. Day to day, nobody on site counts shelves, places orders or closes the books, so head office plans every restocking trip, purchase order and profit report from data that lives in each store's own database.",
+      "When that data is wrong, the cost is concrete: a trip carries the wrong stock, cash sits idle in the warehouse, or a month's profit is misstated. The platform exists so those decisions can be trusted even when a store can't be reached.",
     ],
     problemPoints: [
-      "Head office may be looking at stock figures that are hours old.",
-      "A change sent to a store can fail halfway through.",
-      "Sending the same change twice could add stock that doesn't exist.",
+      { title: "Stale snapshots", text: "The office plans from a copy of the store that may be hours old. The shelf has moved since." },
+      { title: "Half-applied writes", text: "A change sent as the link drops may land in the store and never be confirmed, or not land at all." },
+      {
+        title: "Duplicate deliveries",
+        text: "Retry a delivery whose confirmation was lost and +5 becomes +10: phantom stock that no customer can buy and no planner will reorder.",
+      },
     ],
-    tourFeatured: ["stock-positions-v2", "top-up-detail-v2", "inventory-sync-v2", "sales-reporting-v2"],
-    tourCaptions: {
-      "stock-positions-v2": "Every shelf position in a store. When a store is offline, it opens from its last known data and says so.",
-      "top-up-detail-v2": "Each recommended delivery, with the numbers behind it: what's on the shelf, the target and the warehouse stock.",
-      "inventory-sync-v2": "Warehouse stock and warnings, with every store's sync status in view.",
-      "sales-reporting-v2": "Sales and revenue by product and store, reconciled to what customers actually paid.",
-      "store-monitoring-v2": "Temperature, cameras and today's sales for each store.",
-      "top-up-lists-v2": "Restocking lists per store, with stores whose data is out of date flagged.",
-      "purchasing-v2": "Purchase orders tracked from order to receipt.",
-    },
     solutionIntro:
-      "The three hardest problems are below, each as a short guided demo with made-up data. Start with the question, step through it, and open the technical mechanism if you want the detail.",
+      "Each decision below runs problem, obvious fix, what I chose and why, edge cases and evidence. Then a two-minute guided demo with made-up data. The full mechanism sits behind each disclosure.",
     demos: [
       {
         id: "delivery",
-        question: "What happens to a stock update when a store is offline?",
-        context: "A delivery to a store can't simply be sent and forgotten: the store may be unreachable, and a message may get lost on the way back.",
+        title: "Exactly-once delivery to offline stores",
+        question: "What happens to +5 units when the store is offline and the confirmation never comes back?",
+        context: "Take a store offline mid-delivery, then lose the reply on the way back. Watch the stock count.",
         guided: "guided-delivery",
         deepDive: "offline-delivery",
-        advancedLabel: "Explore the technical mechanism",
+        advancedLabel: "Explore the delivery protocol",
+        anatomy: {
+          problem:
+            "Completing a restock at the office has to change stock in a store database that may be unreachable for hours, or that may commit the change and drop the connection before it replies.",
+          naive:
+            "Write to the store inside the request and retry on error. If the store is down the change is lost; if only the reply is lost, the retry applies it twice.",
+          decision:
+            "I save the completed list and its delivery job in one office transaction, so a completed list can never exist without its job. Stock travels as per-slot deltas (\"+4 to P-12\"), which stay true however much the store sells while offline. The store applies each job in one transaction that also writes a marker keyed by the job's id, so a retry that finds the marker settles the office side and leaves stock alone. Delivery is at-least-once; the effect on stock is exactly once.",
+          edgeCases: [
+            "Lost acknowledgement: the store committed but the office never heard. The marker turns the retry into a no-op.",
+            "An edit while a delivery is pending re-targets it: live 3, +2 pending, edit to 6, and the delta becomes +3.",
+            "Units that no longer fit spill to the product's other slots. Any remainder becomes a flagged issue instead of vanishing.",
+            "A store that stays down: its jobs wait in order, retrying with backoff from 5 to 60 seconds, and a later job never overtakes an earlier one.",
+          ],
+          evidence:
+            "The same outbox now carries 6 promotion job types as well as stock deliveries, so the abstraction paid off. 25 automated tests cover the queue and the overlay that shows undelivered changes.",
+        },
       },
       {
         id: "forecast",
-        question: "How does the system decide how much stock a store needs?",
-        context: "Each restock, it estimates demand from recent sales and fills the shelf to last until the next visit. Pick a scenario to see what changes.",
+        title: "A forecast that corrects for stockout days",
+        question: "How much stock does a store need when its sales history is full of days it had nothing to sell?",
+        context: "Pick a scenario and watch the recommendation change.",
         guided: "forecast-guide",
         deepDive: "forecasting",
         advancedLabel: "How the production forecast works",
+        anatomy: {
+          problem:
+            "A product that sold out on Thursday and was restocked on Monday recorded three days of zero sales. That wasn't low demand; there was nothing to buy.",
+          naive:
+            "Average sales over calendar days. Stockouts drag the average down, the next order is too small, and the next stockout follows. The error feeds itself.",
+          decision:
+            "I divide each window's sales by the days the product was actually in stock, measured from hourly inventory history, and blend 14-, 30- and 60-day windows with the most recent weighted highest. Safety stock comes from a service level per demand band, through a classic reorder point and order-up-to target. It is classical statistics and rules, not machine learning, with no statistics library.",
+          edgeCases: [
+            "Patchy history: the correction only applies when at least half the days were observed, and its uplift is capped at 2×.",
+            "One-off bulk baskets are capped unless bulk buying recurs, so one customer can't overstock a shelf.",
+            "Slow sellers: variance never drops below the mean, so they still get safety stock.",
+            "A product stuck at zero because the warehouse ran out gets a fallback rate, which breaks the no-stock, no-sales, no-reorder loop.",
+          ],
+          evidence:
+            "6 forecast tests and 5 delivery-guardrail tests pass. The weights and caps are set by hand and not yet backtested, which is the first item under Where this goes next.",
+        },
       },
       {
-        id: "safety",
-        question: "What if the shelf changes after a delivery is planned?",
-        context: "Plans are made from the last snapshot of a store, which may be out of date by the time the delivery happens.",
-        guided: "shelf-guard",
-        deepDive: "integrity",
-        advancedLabel: "Advanced placement and concurrency",
+        id: "profit",
+        title: "Profit figures that don't move after the month closes",
+        question: "If a supplier raises prices in April, should March's profit change?",
+        context: "Choose a refund, then change the price after March has closed.",
+        guided: "profit-guide",
+        deepDive: "financials",
+        advancedLabel: "Cost of goods and the technical detail",
+        anatomy: {
+          problem:
+            "Sales records never say which batch an item came from, most carry no per-item price, and refunds arrive later with different meanings.",
+          naive:
+            "Cost every sale at the product's current cost. Each price change rewrites history, so a closed month reports a different profit every time it's opened.",
+          decision:
+            "I freeze each batch's landed cost (price plus tax and deposit) the moment it is delivered to a store, in an append-only ledger. Cost of goods consumes that ledger first-in, first-out per store and product. Revenue is split down from what the customer was actually charged, never built up from list prices.",
+          edgeCases: [
+            "Refund for a spoiled item: the cost stands, because the unit is gone.",
+            "Refund for an item the machine never released: the cost is credited back, because the unit is still on the shelf.",
+            "Spoilage write-offs sit below gross profit, so net profit shows them separately.",
+            "Batches with no recorded cost are never frozen, so free-looking stock can't inflate profit. Every report shows how much of its cost came from the ledger.",
+          ],
+          evidence:
+            "A closed period reproduces exactly, because nothing it reads can change after the fact. The cost and revenue code doesn't have automated tests yet; that is on the list below.",
+        },
       },
     ],
-    engineeringIntro: "Optional detail for engineers: the architecture, the financial logic, the trade-offs behind the design, and its known limits.",
-    financeDive: "financials",
-    financeLead: "revenue-example",
+    tourFeatured: ["stock-positions-v2", "top-up-lists-v2", "top-up-detail-v2", "sales-reporting-v2"],
+    tourCaptions: {
+      "stock-positions-v2":
+        "Offline, still editable. The rack opens from its last known snapshot and says so; quantity edits are queued as deltas for when the store reconnects.",
+      "top-up-lists-v2":
+        "Stale data is flagged, not hidden. Stores whose last sync failed are marked and can still be planned, because completion re-checks live stock.",
+      "top-up-detail-v2":
+        "Every unit is traceable: shelf quantity, target, capacity, forecast need, trip cap and warehouse allocation side by side, with the parameters saved on the list.",
+      "sales-reporting-v2": "Revenue that reconciles. Per-product revenue is split from what was actually charged, with refunds counted separately.",
+      "inventory-sync-v2": "Warehouse stock net of what's reserved for restocking, with expiry warnings and each store's sync freshness above the table.",
+      "purchasing-v2": "Purchase orders through to receipt. Received batches carry their cost, tax and expiry into the warehouse.",
+      "store-monitoring-v2": "Temperatures, camera feeds and today's sales for each store, refreshed every few minutes.",
+    },
+    outcome: {
+      facts: [
+        { value: "14,807", label: "sync cycles completed", source: "Sync-service logs, 106 days between July and December 2026" },
+        { value: "~25%", label: "of store syncs fail; stock stays correct anyway", source: "Of 161,603 per-store attempts, after retries; includes some test stores" },
+        { value: "90", label: "automated tests passing: 84 backend, 6 sync service", source: "Full suite run, December 2026" },
+        { value: "39", label: "fine-grained permissions, enforced by the API", source: "Access-control configuration, with dependencies between permissions" },
+      ],
+      why: [
+        "The failure rate is the reason for the whole design. If one sync in four fails, a system that assumes the network works would be wrong every day. These numbers show the platform running against that reality for months, not in a lab.",
+      ],
+      measureNext: [
+        "Deliveries that needed a retry, and how long they waited before landing.",
+        "Lost acknowledgements caught by the store-side marker. Today the marker works silently; one log line would make it countable.",
+        "The stockout rate before and after the forecast change.",
+      ],
+    },
+    visionIntro:
+      "None of this is built yet. Each direction starts from something that already exists, which is why the current design was worth getting right.",
+    vision: [
+      {
+        idea: "AI-powered demand forecasting",
+        why: "Hand-set weights can't learn seasonality, promotions or a new store's ramp-up. A trained model can, and because the history is already corrected for stockouts, it would learn real demand rather than empty shelves.",
+        enabledBy:
+          "Hourly inventory history is already recorded for every product, and the forecast already turns it into stockout-corrected demand. The current statistical forecast becomes the baseline any model has to beat in a backtest before it ships.",
+      },
+      {
+        idea: "From 13 stores to 100+",
+        why: "More stores is the business case. Today's sync is the part that wouldn't keep up: it visits stores one at a time with a 10-second gap, so at about 30 stores a cycle would run longer than its 5-minute interval.",
+        enabledBy:
+          "Delivery is already partitioned by store, with one ordered queue and one marker table each, so it scales out. What changes: bounded-parallel sync, jobs claimed through database leases instead of an in-process lock so several workers can drain safely, and pre-aggregated daily sales for reports.",
+      },
+      {
+        idea: "Event-driven sync instead of polling",
+        why: "Polling every 5 minutes means planning data is always minutes, sometimes hours, old, and every cycle re-reads stores that haven't changed.",
+        enabledBy:
+          "Snapshots are already upsert-only and keyed per store, and transactions sync incrementally by cursor. Change-data capture from each store could feed the same tables without changing a single reader.",
+      },
+      {
+        idea: "CI and crash-point tests for the delivery path",
+        why: "The most important code, applying deltas at the store, is reasoned through step by step but not unit-tested. Every change to it should prove itself.",
+        enabledBy:
+          "The suites already fake the database by injection, so each crash point (before the store commits, between the two commits, after the office settles) can be simulated, then run on every push alongside a real-MySQL integration test.",
+      },
+      {
+        idea: "A multi-tenant version for other operators",
+        why: "Any unattended-retail operator has the same shape of problem: many small databases, unreliable links, and money that has to reconcile.",
+        enabledBy:
+          "Stores are already rows in configuration, each with its own connection pool and schema discovery that tolerates differences between store databases. Tenancy adds an organisation above stores and isolates each operator's data.",
+      },
+    ],
+    engineeringIntro: "The detail behind the decisions: architecture, stale data, trade-offs, tests and known limits. Open what interests you.",
+    staleDive: "integrity",
+    staleLead: "shelf-guard",
+    testing: [
+      {
+        name: "What's covered",
+        what: "90 tests, all passing: the outbox (14) and the overlay of undelivered changes (11), pickup codes (15), stock-drift detection (16), stock history (7), the forecast (6), delivery guardrails (5), permissions (5) and store archiving (5), plus 6 in the sync service.",
+      },
+      {
+        name: "How",
+        what: "Node's built-in test runner. Database access is faked by injection, so the backend suite runs in under a second. One test keeps the backend and frontend permission lists identical.",
+      },
+      {
+        name: "What isn't",
+        what: "Delta application at the store, cost of goods and revenue allocation have no direct tests, nothing runs against a real MySQL, and there is no CI yet.",
+      },
+    ],
+    reflection: [
+      "Correctness came from ordering, not from a bigger transaction. I couldn't make two MySQL servers commit together, so I stopped trying and asked a narrower question at every crash point: if the process dies right here, what does the retry see? A marker on the side that can't be rolled back answered it.",
+      "Measure the failure before designing around it. \"Stores sometimes go offline\" justified nothing; \"one sync in four fails\" justified the whole architecture. Next time I'd log the recoveries from day one too, so I could show the marker working with a count instead of an argument.",
+      "Show the uncertainty in the interface. Delivery badges, \"last known\" labels and \"planned from cached data\" notices did as much for trust as the backend did. Staff could see what each store would have, instead of trusting a number that might be stale.",
+    ],
+    cta: "The code is private. I'm happy to walk through it in an interview.",
   },
 
   headings: {
     problem: "Inventory management becomes harder when every store has its own database.",
-    role: "Developing the core of the operational platform.",
+    role: "My part of the platform.",
     walkthrough: "One platform for day-to-day retail operations.",
     architecture: "Cached reads, live checks and queued writes, kept apart.",
     decisions: "Decisions and their trade-offs.",
     capabilities: "The rest of the platform.",
-    results: "From implementation to daily operations.",
-    "next-steps": "Constraints and future improvements.",
+    results: "What's running today.",
+    "next-steps": "Known limitations.",
   },
 
   overview: [],
   problem: [
-    "Each automated store runs its own database, which holds the truth about its shelves and sales. Head office reaches those databases over a private network, and any store can be unreachable at a given moment.",
-    "The platform still has to show stock across every store, plan restocking, run the warehouse and purchasing, and report on sales, without ever corrupting a store's stock count.",
+    "Each store's database is the source of truth for its own shelves and sales. Head office reaches it over a private network, and across 106 days of sync logs about one in four attempts to sync a store failed even after three retries, mostly unreachable hosts and timeouts.",
+    "Head office still has to plan restocking, deliver stock changes and report profit. Done naively, three things break.",
   ],
   problemFigure: "store-topology",
 
-  role:
-    "As an AI Engineer at Unistop Tech, I developed the majority of the platform's functionality, spanning inventory operations, replenishment, backend workflows and operational reporting. I designed and built the replenishment forecast, the offline store-delivery pipeline, the snapshot sync service and the financial reporting logic. The repository has another contributor, whose work was mainly early interface and position-management screens.",
+  role: "I wrote about two-thirds of the current code, working with one other engineer who built the first version and the core of the sync service.",
   ownership: [
-    { name: "Full-stack application", what: "React screens and the Express API behind them, from top-up planning to purchasing and sales reports." },
-    { name: "Backend business logic", what: "Service-layer workflows in raw, parameterized SQL with explicit transactions and row locks." },
-    { name: "Replenishment forecasting", what: "The statistical demand estimate and the reorder-point and target policy behind every top-up list." },
-    { name: "Synchronization and delivery", what: "The durable per-store write queue, stock deltas, idempotent application at the store, and the separate snapshot sync service." },
-    { name: "Warehouse and purchasing", what: "Batches with expiry, first-expiry-first-out reservations, purchase orders and goods receiving with landed costs." },
-    { name: "Reporting and data integration", what: "Sales and profitability reports, cost-of-goods from a frozen cost ledger, and revenue allocated from what was actually charged." },
-    { name: "Operational interfaces", what: "Delivery-state badges, stale-data notices and conflict messages, so staff can see what each store will have." },
+    {
+      name: "Exactly-once delivery",
+      what: "The durable per-store outbox, stock deltas, the store-side idempotency marker, and re-targeting of pending deliveries when someone edits a shelf.",
+    },
+    { name: "Replenishment forecast", what: "The stockout-corrected demand estimate, the reorder-point and target policy, and the guardrails that cap a delivery against live stock." },
+    { name: "Warehouse reservations and landed-cost ledger", what: "First-expiry-first-out reservations for restocking lists, and batch costs frozen into the ledger on delivery." },
+    { name: "Financial reporting", what: "Cost of goods, revenue allocated from what was charged, refund handling, and the sales and vendor reports built on them." },
+    { name: "Promotions and stock-drift detection", what: "Promotions delivered over the same outbox, promo-code reconciliation across stores, pickup codes, and the hourly stock-drift check." },
+    { name: "Backend tests", what: "All 84 backend tests." },
   ],
 
   features: [],
@@ -252,17 +393,14 @@ export const inventoryPlatform: Project = {
       label: "Offline-safe delivery",
       heading: "When a store goes offline, inventory updates must remain correct.",
       intro: [
-        "When a top-up is completed at the office, the units still have to reach the store's database, and the store may be unreachable. Writing to the store inside the request would lose the change whenever the store was down.",
-        "So completing a top-up writes the stock changes and a delivery job into the office database in a single transaction: a completed list can never exist without its delivery job. A background worker drains each store's jobs in order. If a store is unreachable, the job stays pending, later jobs for that store wait behind it, and retries back off exponentially.",
-        "The changes travel as deltas, \"+4 to position P-12\", not as final quantities. A delta stays correct however long the store was offline and however much it sold in the meantime; a final quantity computed at the office would overwrite those sales.",
-        "The hard case is a lost acknowledgement: the store committed the change, but the office never heard back and retries. The store applies each job inside one store transaction that also records a marker keyed by the job's id. A retry that finds the marker settles the office side from the recorded plan and leaves stock alone. Delivery is at-least-once; the stock effect is exactly once, because applying a job is idempotent. There is no distributed transaction across the two databases.",
+        "The advanced demo lets you break the connection at each point in the protocol. The steps below are the order the delivery worker follows; the crash between the two commits is the case the marker exists for. There is no two-phase commit across the databases: correctness comes from the order of the commits plus an idempotency record on the side that can't be rolled back.",
       ],
       demo: "offline-delivery",
       demoLabel: "Interactive technical demonstration. Synthetic and simplified; not the production system or its data.",
       steps: {
         title: "How a delivery is applied at the store",
         items: [
-          "Lock the office delta rows for the job. Edits to a pending delivery take the same locks in the same order, so the two can't interleave.",
+          "Lock the office delta rows for the job. Edits to a pending delivery take the same locks in the same order, so the two can't interleave, and a deadlock across two servers (which neither database would detect) can't form.",
           "Open a store transaction and look for the job's marker.",
           "Marker found: the store already committed. Settle the office from the plan stored in the marker and stop.",
           "Otherwise lock the live store positions and plan the placement against them.",
@@ -272,21 +410,13 @@ export const inventoryPlatform: Project = {
           "Units that can't be placed are recorded as issues for follow-up, never dropped silently.",
         ],
       },
-      limitations: [
-        "Per-store ordering relies on a single backend process draining the queue. Stock deltas stay safe with more than one worker, but other job types could interleave.",
-        "The queue's ordering and overlay logic has automated tests; the delta-application path does not yet.",
-      ],
     },
     {
       id: "forecasting",
       label: "Forecasting",
       heading: "From sales history to stock recommendations.",
       intro: [
-        "A plain average of past sales underestimates demand for exactly the products that matter most. If a product sold out on Thursday and stayed empty until Monday, those days recorded zero sales: not because nobody wanted it, but because there was nothing to buy. Dividing by calendar days bakes the stockout into the forecast, which then orders too little, which causes the next stockout.",
-        "The forecast blends several sales windows, weighting recent ones more, and divides each window's sales by the days the product was actually in stock, measured from hourly inventory history. The correction only applies when enough days were observed, and its uplift is capped, because availability sampling is imperfect.",
-        "One-off bulk purchases are capped per transaction unless a product shows recurring bulk demand, so a single large basket doesn't inflate the forecast. Variance is never assumed lower than a Poisson process, so slow sellers still get safety stock.",
-        "From there it is a periodic-review policy: a reorder point that covers demand until the next visit at a chosen service level, and an order-up-to target covering the visit interval plus a buffer, bounded by shelf capacity. Products are banded by demand, and each band has its own service level. The list is then limited by warehouse availability and by how many units a trip can carry, with the most urgent products filled first.",
-        "This is classical statistics and rule-based optimisation, not machine learning.",
+        "After the stockout correction, it is a periodic-review policy: a reorder point that covers demand until the next visit at a chosen service level, and an order-up-to target covering the visit interval plus a buffer, bounded by shelf capacity. Each demand band has its own service level. The list is then limited by warehouse stock and by how many units a trip can carry, with the most urgent products filled first.",
       ],
       steps: {
         title: "The production calculation, step by step",
@@ -303,30 +433,27 @@ export const inventoryPlatform: Project = {
         ],
         collapsed: true,
       },
-      limitations: ["The weights, bands and caps are set by hand. They haven't yet been backtested against historical outcomes."],
     },
     {
       id: "integrity",
       label: "Inventory integrity",
       heading: "Preventing stock errors when conditions change.",
       intro: [
-        "Plans are made from cached snapshots so that an offline store can still be replenished. A store whose snapshot is old is still planned, with a notice; it is only refused if no snapshot has ever been captured.",
-        "That is safe because the plan is treated as a ceiling. When the top-up is completed, the platform re-reads the store's live stock and delivers the smallest of three numbers: what was planned, the room left on the shelf, and the room left below the target. Stale data misses recent sales, so a cached plan errs towards delivering too little rather than overfilling.",
-        "Live edits to a position use optimistic concurrency: the browser sends the values it expects, the server locks the row and compares, and a mismatch returns a conflict with the current values instead of overwriting someone else's change. Locks are always taken in the same order, office first and store second, which rules out deadlocks between edits and deliveries.",
+        "Plans are made from cached snapshots so that an offline store can still be restocked. A store whose snapshot is old is still planned, with a notice; it is only refused if no snapshot has ever been captured.",
+        "That is safe because the plan is treated as a ceiling. When the top-up is completed, the platform re-reads the store's live stock and delivers the smallest of three numbers: what was planned, the room left on the shelf, and the room left below the target. Stale data misses recent sales, so a cached plan errs towards delivering too little, never overfilling.",
+        "Live edits to a position use optimistic concurrency: the browser sends the values it expects, the server locks the row and compares, and a mismatch returns a conflict with the current values instead of overwriting someone else's change.",
         "In the warehouse, stock is reserved first-expiry-first-out when a list is created, skipping expired batches. Editing a list reserves more or releases the excess; completing or cancelling consumes or releases it.",
       ],
       demo: "stock-placement",
       demoLabel: "Interactive technical demonstration. One fictional product; simplified from the production placement logic.",
-      limitations: ["Overflow spills to the product's other positions in position order, which is simple but not optimal."],
     },
     {
       id: "financials",
       label: "Financial correctness",
       heading: "Keeping operational reporting consistent with real transactions.",
       intro: [
-        "Profit reports are only useful if last month's numbers don't change when this month's prices do. The landed cost of each batch (unit price with tax and deposit) is fixed at goods receipt, using the rates in force then. When stock is delivered to a store, the cost of the batches it came from is frozen into an append-only delivery ledger.",
-        "Sales records don't say which batch an item came from, so exact per-unit FIFO isn't possible. Cost of goods is instead matched at the period boundary: for each store and product, units sold before the period are skipped off the front of the ledger, and the period's units consume the next costs in order. This is an approximation. Units the ledger can't cover use a fallback cost, and every report shows what share of units were costed from the ledger.",
-        "Revenue is allocated down from the amount the customer was actually charged. List prices and promotion formulas only decide how a basket's total is split between its lines, and the last line absorbs the rounding, so per-product revenue always adds up to the money taken.",
+        "Because sales don't name a batch, exact per-unit FIFO isn't possible. Cost of goods is matched at the period boundary instead: for each store and product, units sold before the period are skipped off the front of the ledger, and the period's units consume the next costs in order. Units the ledger can't cover use a fallback cost, and every report shows what share of units were costed from the ledger.",
+        "Within a basket, list prices and promotion formulas only decide how the charged total is split between lines, and the last line absorbs the rounding, so per-product revenue always adds up to the money taken.",
       ],
       demo: "cogs-ledger",
       demoLabel: "Interactive demonstration with fictional figures.",
@@ -334,14 +461,12 @@ export const inventoryPlatform: Project = {
         title: "The detail behind the numbers",
         items: [
           "Landed cost = unit price × (1 + tax rate) + deposit, with the rates stamped onto the batch at receipt.",
-          "Batches with no recorded cost are deliberately not frozen into the ledger, so free-looking stock doesn't overstate profit.",
           "Only sales after a product's first costed delivery are skipped at the period boundary; counting older history would wipe out the ledger.",
           "Discounts applied by the store's own recommendation system are matched to sales by store, product and time, used at most once, and dropped entirely if they don't reconcile with the charged total.",
-          "Refunds are split into spoiled, not retrieved, and spoilage write-offs, so net revenue and profit after spoilage are reported separately.",
+          "Times are formatted in local time in SQL, so a sale just after midnight isn't shifted into the previous day's report.",
         ],
         collapsed: true,
       },
-      limitations: ["The cost-of-goods and revenue-allocation code doesn't have automated tests yet."],
     },
   ],
 
@@ -351,7 +476,8 @@ export const inventoryPlatform: Project = {
       decision: "Durable outbox instead of writing to stores during the request",
       basis: "verified",
       reason: "Writes made directly to a store were lost whenever that store was unreachable. An outbox row committed with the office change survives until the store comes back.",
-      tradeoff: "Stores become eventually consistent with the office, so the interface has to show delivery states: sent, queued or failed.",
+      tradeoff:
+        "Stores become eventually consistent with the office, so the interface has to show delivery states: waiting, delivered, or delivered with adjustments.",
     },
     {
       decision: "Stock deltas instead of absolute quantities",
@@ -368,7 +494,7 @@ export const inventoryPlatform: Project = {
     {
       decision: "Plan from cached snapshots, verify against live stock",
       basis: "verified",
-      reason: "Refusing to plan until a store is reachable would block replenishment for exactly the stores that need attention.",
+      reason: "Refusing to plan until a store is reachable would block restocking for exactly the stores that need attention.",
       tradeoff: "Plans can over-request. Completion trims the quantity against live stock and releases the extra warehouse reservation.",
     },
     {
@@ -389,33 +515,33 @@ export const inventoryPlatform: Project = {
     { name: "Warehouse batches and expiry", what: "Batch-level stock with expiry dates and reserved quantities; empty batches are archived." },
     { name: "Purchase orders and receiving", what: "Orders by vendor, item-by-item receiving with expiry checks and landed costs." },
     { name: "Promotions and pickup codes", what: "Per-store promotions, promo codes reconciled across stores, and pickup codes shared by every store." },
-    { name: "Sales reports", what: "Revenue, cost of goods and profit, with refunds and spoilage separated, exported to PDF and CSV." },
-    { name: "Store monitoring", what: "A live view across stores, plus each store's sync status and data freshness." },
-    { name: "Users and permissions", what: "Role-based access with 40 fine-grained permissions and their dependencies." },
+    { name: "Stock-drift detection", what: "An hourly check that classifies unexplained stock movement into 7 kinds and re-checks 48 hours back as late data arrives." },
+    { name: "Store monitoring", what: "Temperatures, cameras and sales per store, refreshed every few minutes, with each store's sync freshness." },
+    { name: "Users and permissions", what: "Role-based access with 39 fine-grained permissions and the dependencies between them." },
     { name: "Audit logs", what: "Before-and-after records of product, position and stock adjustments in one place." },
   ],
   challenges: [],
 
-  resultsIntro: [
-    "The platform is deployed in production and has become the business's primary operational management system. Warehouse stock, store replenishment, purchasing, promotions and sales reporting for the store network all run through it.",
-  ],
-  outcomes: [
-    { kind: "scope", value: "13", label: "automated stores operated from the platform" },
-    { kind: "capability", label: "The business's main operations system, in daily production use" },
-    { kind: "capability", label: "Replenishment keeps working while stores are offline" },
-    { kind: "capability", label: "Store deliveries apply exactly once, even after lost acknowledgements" },
-  ],
+  resultsIntro: [],
+  outcomes: [{ kind: "scope", value: "13", label: "unattended stores" }],
   nextSteps: [
-    { name: "Eventual consistency", what: "Store data in the office is a snapshot. Staleness is surfaced rather than eliminated, and change-data capture from the stores would narrow it." },
-    { name: "Forecast validation", what: "Backtest the forecast's weights, bands and caps against historical stockouts and sales." },
-    { name: "Test coverage", what: "There are 67 automated tests across the platform and sync service, but delta application, cost of goods and revenue allocation still need direct tests, and nothing yet runs against a real MySQL." },
-    { name: "Single-process queue", what: "Move per-store ordering from in-process state to a database lease so more than one backend can drain the queue." },
-    { name: "Historical data", what: "Sales from before the cost ledger existed use fallback costs, which is why every report shows its ledger coverage." },
+    {
+      name: "Single queue drainer",
+      what: "Per-store ordering uses an in-process lock, so only one backend process may drain the queue. Stock deltas stay safe with more (row locks and the marker), but other job types could interleave.",
+    },
+    { name: "Untested delivery path", what: "Applying deltas at the store is reasoned through for every crash point but has no unit tests yet; neither do cost of goods and revenue allocation." },
+    { name: "One pending list per store", what: "Enforced by a check rather than a unique constraint, so two simultaneous generate requests could race." },
+    {
+      name: "Secondary two-database edits",
+      what: "Store adjustments and position edits commit the store first and the office second, without a marker. A crash between the two can lose the office-side record.",
+    },
+    { name: "Eventual consistency", what: "Office views are snapshots refreshed about every 5 minutes. Staleness is surfaced, not removed." },
+    { name: "Hand-set forecast constants", what: "The weights, bands and caps haven't been backtested against historical outcomes." },
+    { name: "Historical costs", what: "Sales from before the cost ledger existed use fallback costs, which is why every report shows its ledger coverage." },
   ],
   lessons: [],
 
   showcase: "store-sync",
-  // Leads the homepage card and the page once the recreations are approved.
   cover: recreation("stock-positions-v2.webp", {
     alt: "Rack layout for an offline store opened from its last known data, with inactive positions holding units",
     title: "Stock positions, store offline",

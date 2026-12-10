@@ -12,6 +12,7 @@ import { GuidedDelivery } from "./inventory/guided-delivery";
 import { ForecastGuide } from "./inventory/forecast-guide";
 import { ShelfGuard } from "./inventory/shelf-guard";
 import { RevenueExample } from "./inventory/revenue-example";
+import { ProfitGuide } from "./inventory/profit-guide";
 import { ChatDemo } from "./ai-assistant/chat-demo";
 import { QuestionPipeline } from "./ai-assistant/question-pipeline";
 import { EvalWorkflow, GuardrailGallery, InferenceArchitecture, LatencyComparison } from "./ai-assistant/engineering-visuals";
@@ -34,6 +35,7 @@ export const demos: Record<DemoKey, ComponentType> = {
   "forecast-guide": ForecastGuide,
   "shelf-guard": ShelfGuard,
   "revenue-example": RevenueExample,
+  "profit-guide": ProfitGuide,
   "ai-chat": ChatDemo,
   "ai-pipeline": QuestionPipeline,
   "ai-guardrails": GuardrailGallery,

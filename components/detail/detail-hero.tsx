@@ -15,6 +15,8 @@ type Props = {
   chips?: string[];
   /** A headline figure, e.g. an outcome. */
   figure?: { value: string; label: string };
+  /** Up to three proof figures with one source note; replaces `figure`. */
+  proof?: { stats: { value: string; label: string }[]; note: string };
   actions?: ReactNode;
   draft?: boolean;
   /** Work-in-progress badge, e.g. "In development · Applied AI R&D". */
@@ -22,7 +24,7 @@ type Props = {
 };
 
 /** Opening of a project or experience page: identity left, facts right. */
-export function DetailHero({ back, eyebrow, title, headline, summary, meta, chips, figure, actions, draft, status }: Props) {
+export function DetailHero({ back, eyebrow, title, headline, summary, meta, chips, figure, proof, actions, draft, status }: Props) {
   return (
     <header className="shell grid-12 gap-y-10 pt-[calc(var(--nav-h)+clamp(2rem,6vh,4.5rem))]">
       <div className="col-span-full lg:col-span-8">
@@ -47,7 +49,22 @@ export function DetailHero({ back, eyebrow, title, headline, summary, meta, chip
       </div>
 
       <aside aria-label="Key facts" className="col-span-full self-end lg:col-span-4 lg:col-start-9">
-        {figure && (
+        {proof && (
+          <div className="mb-6">
+            <dl className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-line">
+              {proof.stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse justify-end gap-1.5 lg:flex-row-reverse lg:items-baseline lg:justify-end lg:gap-4 lg:py-2.5">
+                  <dt className="text-[0.8125rem] leading-snug text-ink lg:text-[0.9375rem]">{s.label}</dt>
+                  <dd className="font-display text-[clamp(1.625rem,1.2rem+1.6vw,2.5rem)] leading-none tabular-nums tracking-[var(--track-display)] text-lime lg:w-[3.6em] lg:shrink-0">
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-[0.8125rem] text-ink-2">{proof.note}</p>
+          </div>
+        )}
+        {!proof && figure && (
           <p className="mb-6 flex items-baseline gap-4">
             <span className="font-display text-[clamp(3.5rem,2.5rem+4vw,6rem)] leading-none tracking-[var(--track-display)] text-lime">
               {figure.value}

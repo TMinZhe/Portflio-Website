@@ -19,7 +19,7 @@ export const experience: Experience[] = [
     contributions: [
       {
         title: "Inventory & Retail Operations Platform",
-        work: "Developed the majority of the production platform that runs warehouse stock, replenishment, purchasing and reporting for 13 automated stores, including its statistical forecast and offline-tolerant store delivery.",
+        work: "Wrote about two-thirds of the production platform behind warehouse stock, replenishment, purchasing and reporting for 13 automated stores, working with one other engineer. My parts include exactly-once stock delivery to offline stores, the stockout-corrected forecast and FIFO cost-of-goods reporting.",
         technologies: ["React", "Node.js", "Express", "MySQL"],
         project: "inventory-replenishment",
       },

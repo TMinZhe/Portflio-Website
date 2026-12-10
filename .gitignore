@@ -45,3 +45,8 @@ next-env.d.ts
 
 # Private client screenshots (originals and sanitized drafts). Never commit.
 /Project Screenshots/
+
+# Private code audits and page reviews. They describe employer systems and
+# security findings. Never commit, in any form.
+/Projects Audit/
+/docs/case-studies/

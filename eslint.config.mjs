@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".agents/**",
     ".claude/**",
+    // Vendored, minified third-party decoder (Basis Universal); not our code.
+    "public/lab/basis/**",
   ]),
 ]);
 

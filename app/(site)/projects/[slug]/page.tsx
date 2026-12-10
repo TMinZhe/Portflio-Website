@@ -210,6 +210,7 @@ export default async function ProjectPage({ params }: Props) {
         headline={p.headline}
         summary={p.summary}
         figure={figure?.value ? { value: figure.value, label: figure.label as string } : undefined}
+        proof={p.proof}
         meta={p.facts ?? [
           ...(org ? [{ label: "Built at", value: org }] : []),
           ...(known(p.timeframe) ? [{ label: "When", value: p.timeframe }] : []),
