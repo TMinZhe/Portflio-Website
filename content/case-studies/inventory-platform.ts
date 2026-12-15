@@ -19,7 +19,8 @@ import { projectImage } from "../media";
  * Every number is from the audit: 14,807 sync cycles on 106 logged days
  * (Jul–Dec 2026); 25.5% of 161,603 per-store sync attempts failed after
  * retries (includes some test stores); 90 tests passing (84 backend + 6 sync);
- * 39 permissions. Anything not built is in `story.vision` only.
+ * 39 permissions. "100,000+ sales synced" was counted by the owner in the office
+ * database (2026-12-10). Anything not built is in `story.vision` only.
  *
  * Never publish: store names or locations, real products, vendors, prices or
  * sales, internal hosts or addresses, credentials, schema detail, or the
@@ -70,7 +71,9 @@ export const inventoryPlatform: Project = {
 
   summary:
     "The back office for a network of unattended stores: forecasting, restocking, purchasing and profit reporting, built to stay correct when stores drop offline.",
-  headline: "13 unattended stores. Each keeps its own database. One in four syncs fails. Stock counts still can't be wrong.",
+  headline: "I built the back office that runs 13 unattended stores, from forecasting to profit, and kept its numbers right when stores drop offline.",
+  subheadline:
+    "Designed from scratch with one other engineer, side by side; I wrote about two-thirds of the code. Each store keeps its own database and one in four syncs fails, so every figure had to survive that.",
   homeHeadline: "Stock counts that stay right when one in four store syncs fails.",
   builtLine:
     "Wrote about two-thirds of a production retail operations platform, including exactly-once stock delivery to offline stores, a stockout-corrected demand forecast and FIFO cost-of-goods reporting.",
@@ -88,10 +91,10 @@ export const inventoryPlatform: Project = {
   proof: {
     stats: [
       { value: "13", label: "unattended stores" },
-      { value: "14,807", label: "sync cycles in 106 days" },
-      { value: "~25%", label: "of store syncs fail; stock stays correct anyway" },
+      { value: "100,000+", label: "sales synced from stores" },
+      { value: "~25%", label: "of store syncs fail" },
     ],
-    note: "Sync figures from the service's logs, Jul–Dec 2026. Failures are counted after retries and include some test stores.",
+    note: "Sales counted in the office database. Failure rate from the sync service's logs, Jul–Dec 2026, after retries; includes some test stores.",
   },
   technologies: ["React", "Node.js", "Express", "MySQL", "Vite", "Tailwind CSS"],
 
@@ -106,6 +109,86 @@ export const inventoryPlatform: Project = {
       engineering: "For engineers: how it fits together.",
       reflection: "What I'd tell myself at the start.",
     },
+    // Each line restates what the page already says about that module; no new claims.
+    modules: {
+      title: "What I built",
+      items: [
+        {
+          name: "Demand forecasting and top-up planning",
+          text: "Estimates demand from the days a product was in stock, then generates each store's top-up list.",
+          link: { label: "Decision 02", href: "#forecast" },
+        },
+        {
+          name: "Exactly-once stock delivery to offline stores",
+          text: "Stock changes land once, even when a store is offline or its reply is lost.",
+          link: { label: "Decision 01", href: "#delivery" },
+        },
+        {
+          name: "Purchasing and receiving",
+          text: "Purchase orders by vendor, received item by item with cost, tax and expiry.",
+          link: { label: "Screen in 04", href: "#screen-purchasing-v2" },
+        },
+        {
+          name: "Warehouse inventory with expiry tracking",
+          text: "Warehouse stock net of what's reserved for restocking, with expiry warnings.",
+          link: { label: "Screen in 04", href: "#screen-inventory-sync-v2" },
+        },
+        {
+          name: "Profit and cost-of-goods reporting",
+          text: "Profit at costs frozen on delivery, so a closed month never changes.",
+          link: { label: "Decision 03", href: "#profit" },
+        },
+        {
+          name: "Store monitoring (temperatures, cameras, sales)",
+          text: "Temperatures, camera feeds and today's sales for each store, side by side.",
+          link: { label: "Screen in 04", href: "#screen-store-monitoring-v2" },
+        },
+        {
+          name: "Promotions pushed to stores",
+          text: "Per-store promotions, delivered over the same outbox as stock.",
+          link: { label: "Decision 01", href: "#delivery" },
+        },
+        {
+          name: "Access control with 39 fine-grained permissions",
+          text: "Role-based access enforced by the API, with the dependencies between permissions.",
+          link: { label: "05 Outcome", href: "#outcome" },
+        },
+      ],
+    },
+    // Observed by operations, not measured: no figures here until the
+    // before-and-after numbers in outcome.measureNext exist.
+    impact: {
+      title: "What changed for the business",
+      items: [
+        {
+          title: "Fewer wasted trips",
+          text: "Restocking trips carry what each shelf actually needs. Operations saw far fewer wasted trips once forecasts stopped counting sold-out days as low demand.",
+          links: [
+            { label: "Decision 01", href: "#delivery" },
+            { label: "Decision 02", href: "#forecast" },
+          ],
+        },
+        {
+          title: "Fewer stockouts",
+          text: "Products that kept selling out now get reordered at their real demand, and stockouts dropped noticeably.",
+          links: [{ label: "Decision 02", href: "#forecast" }],
+        },
+        {
+          title: "Hours saved",
+          text: "Top-up lists, purchase orders and profit reports that staff used to work out by hand are now generated, which saves the team hours each week.",
+          links: [
+            { label: "Decision 02", href: "#forecast" },
+            { label: "04 Inside the platform", href: "#platform" },
+          ],
+        },
+        {
+          title: "Stable profit",
+          text: "Closed months reproduce exactly, so profit no longer shifts when someone reopens a report.",
+          links: [{ label: "Decision 03", href: "#profit" }],
+        },
+      ],
+      note: "Observed by operations. Before-and-after measurement is the first item under What I'd measure next.",
+    },
     purpose: [
       "Unistop Tech's stores run without staff. Day to day, nobody on site counts shelves, places orders or closes the books, so head office plans every restocking trip, purchase order and profit report from data that lives in each store's own database.",
       "When that data is wrong, the cost is concrete: a trip carries the wrong stock, cash sits idle in the warehouse, or a month's profit is misstated. The platform exists so those decisions can be trusted even when a store can't be reached.",
@@ -119,7 +202,7 @@ export const inventoryPlatform: Project = {
       },
     ],
     solutionIntro:
-      "Each decision below runs problem, obvious fix, what I chose and why, edge cases and evidence. Then a two-minute guided demo with made-up data. The full mechanism sits behind each disclosure.",
+      "Of everything above, these three were the hardest to get right. Each decision below runs problem, obvious fix, what I chose and why, edge cases and evidence. Then a two-minute guided demo with made-up data. The full mechanism sits behind each disclosure.",
     demos: [
       {
         id: "delivery",
@@ -221,9 +304,11 @@ export const inventoryPlatform: Project = {
         "The failure rate is the reason for the whole design. If one sync in four fails, a system that assumes the network works would be wrong every day. These numbers show the platform running against that reality for months, not in a lab.",
       ],
       measureNext: [
+        "The stockout rate before and after the forecast change.",
+        "Restocking trips per store per month, before and after.",
+        "Staff time spent planning top-ups and closing the month, before and after.",
         "Deliveries that needed a retry, and how long they waited before landing.",
         "Lost acknowledgements caught by the store-side marker. Today the marker works silently; one log line would make it countable.",
-        "The stockout rate before and after the forecast change.",
       ],
     },
     visionIntro:
@@ -303,7 +388,7 @@ export const inventoryPlatform: Project = {
   ],
   problemFigure: "store-topology",
 
-  role: "I wrote about two-thirds of the current code, working with one other engineer who built the first version and the core of the sync service.",
+  role: "Another engineer and I came up with the platform and designed its architecture together, from scratch. They built the first version and the core of the sync service; I wrote about two-thirds of the current code, including exactly-once delivery, the replenishment forecast, warehouse reservations and the landed-cost ledger, financial reporting, promotions and stock-drift detection, and all 84 backend tests.",
   ownership: [
     {
       name: "Exactly-once delivery",

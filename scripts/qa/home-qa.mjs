@@ -212,7 +212,7 @@ for (const w of [1440, 390]) {
   const text = await page.locator("main").innerText();
   check(where, !/Retrieval|RAG\b/.test(text), "no RAG claim on the homepage");
   check(where, text.includes("I build production software and applied AI systems"), "shorter hero intro");
-  check(where, /Most of what I've built has had to work for people outside a classroom/.test(text), "new About opening");
+  check(where, /I'm Min Zhe, a Computer Science student at NUS/.test(text), "new About opening");
   for (const slug of ORDER) {
     const r = await page.request.get(`${BASE}/projects/${slug}`);
     check(where, r.status() === 200, `/projects/${slug} ${r.status()}`);

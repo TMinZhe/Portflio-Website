@@ -10,6 +10,8 @@ type Props = {
   title: string;
   /** Optional line between the title and the summary. */
   headline?: string;
+  /** Optional supporting line under the headline. */
+  subline?: string;
   summary: string;
   meta: Meta[];
   chips?: string[];
@@ -24,7 +26,7 @@ type Props = {
 };
 
 /** Opening of a project or experience page: identity left, facts right. */
-export function DetailHero({ back, eyebrow, title, headline, summary, meta, chips, figure, proof, actions, draft, status }: Props) {
+export function DetailHero({ back, eyebrow, title, headline, subline, summary, meta, chips, figure, proof, actions, draft, status }: Props) {
   return (
     <header className="shell grid-12 gap-y-10 pt-[calc(var(--nav-h)+clamp(2rem,6vh,4.5rem))]">
       <div className="col-span-full lg:col-span-8">
@@ -44,6 +46,7 @@ export function DetailHero({ back, eyebrow, title, headline, summary, meta, chip
         )}
         <h1 className="t-h1 mt-4 max-w-[18ch]">{title}</h1>
         {headline && <p className="t-h3 mt-6 max-w-[30ch] text-ink">{headline}</p>}
+        {subline && <p className="mt-3 max-w-[44ch] text-[clamp(1.0625rem,1rem+0.4vw,1.25rem)] leading-snug text-ink-2">{subline}</p>}
         <p className="t-lead mt-5 max-w-[56ch] text-ink">{summary}</p>
         {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
       </div>
@@ -55,7 +58,7 @@ export function DetailHero({ back, eyebrow, title, headline, summary, meta, chip
               {proof.stats.map((s) => (
                 <div key={s.label} className="flex flex-col-reverse justify-end gap-1.5 lg:flex-row-reverse lg:items-baseline lg:justify-end lg:gap-4 lg:py-2.5">
                   <dt className="text-[0.8125rem] leading-snug text-ink lg:text-[0.9375rem]">{s.label}</dt>
-                  <dd className="font-display text-[clamp(1.625rem,1.2rem+1.6vw,2.5rem)] leading-none tabular-nums tracking-[var(--track-display)] text-lime lg:w-[3.6em] lg:shrink-0">
+                  <dd className="font-display text-[clamp(1.375rem,1rem+2vw,2.5rem)] leading-none tabular-nums tracking-[var(--track-display)] text-lime lg:w-[4.6em] lg:shrink-0">
                     {s.value}
                   </dd>
                 </div>

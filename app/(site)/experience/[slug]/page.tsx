@@ -93,8 +93,13 @@ export default async function ExperiencePage({ params }: Props) {
       ),
     },
     { id: "skills", title: "Technologies", body: technologies.length > 0 && <Chips items={technologies} label="Technologies used in this role" /> },
-    { id: "learning", title: "Challenges and learning", body: knownList(e.lessons).length > 0 && <Prose paragraphs={knownList(e.lessons)} lead={false} /> },
     { id: "outcomes", title: "Outcomes", body: outcomes.length > 0 && <OutcomeList outcomes={outcomes} /> },
+    {
+      id: "reflection",
+      title: "Reflection",
+      heading: e.lessonsHeading,
+      body: knownList(e.lessons).length > 0 && <Prose paragraphs={knownList(e.lessons)} lead={false} />,
+    },
     { id: "gallery", title: "Gallery", body: gallery.length > 0 && <Gallery items={gallery} /> },
   ];
 

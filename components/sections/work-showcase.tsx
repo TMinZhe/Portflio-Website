@@ -175,10 +175,10 @@ export function WorkShowcase({ items, children }: { items: Item[]; children: Rea
             id="work-title"
             className={mode === "pin" ? "font-display text-[clamp(2.25rem,1.6rem+1.6vw,3.25rem)] font-medium leading-none tracking-[var(--track-display)]" : "t-h1"}
           >
-            Selected work
+            Shipped work
           </h2>
           <p className={`max-w-[60ch] text-[0.875rem] text-ink-2 ${mode === "pin" ? "mt-2" : "mt-3"}`}>
-            Visuals are sanitized application screenshots or clearly labeled recreations using synthetic data.
+            Software that left the classroom and is used by real people. Visuals are sanitized screenshots or labeled recreations with synthetic data.
           </p>
         </div>
         <div data-work-controls className="flex w-full items-center gap-2 sm:w-auto">

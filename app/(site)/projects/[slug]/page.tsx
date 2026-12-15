@@ -34,7 +34,7 @@ import { Walkthrough } from "@/components/detail/walkthrough";
 import { DeepDiveBody, WorkflowDiagram } from "@/components/detail/case-study";
 import { PageFooterNav, RelatedCards } from "@/components/detail/related-nav";
 import { demos } from "@/components/showcases/demos";
-import { storySections } from "@/components/detail/story-chapters";
+import { StoryImpact, StoryModules, storySections } from "@/components/detail/story-chapters";
 import { aiStorySections } from "@/components/detail/ai-story-chapters";
 import { fieldStorySections } from "@/components/detail/field-story-chapters";
 import { rdStorySections } from "@/components/detail/rd-story-chapters";
@@ -195,7 +195,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const org = [p.organisation, p.client && `for ${p.client}`].filter(Boolean).join(" ");
   // Featured projects return to the homepage showcase; the rest to the full list.
-  const home = p.featured ? { href: "/#work", label: "Selected work" } : { href: "/projects", label: "All projects" };
+  const home = p.featured ? { href: "/#work", label: "Shipped work" } : { href: "/projects", label: "All projects" };
   const repo = p.links.repo;
   const demo = p.links.demo;
 
@@ -208,6 +208,7 @@ export default async function ProjectPage({ params }: Props) {
         eyebrow={p.facts ? p.category : [p.category, org].filter(Boolean).join(" · ")}
         title={p.title}
         headline={p.headline}
+        subline={p.subheadline}
         summary={p.summary}
         figure={figure?.value ? { value: figure.value, label: figure.label as string } : undefined}
         proof={p.proof}
@@ -237,6 +238,14 @@ export default async function ProjectPage({ params }: Props) {
       />
       <DetailCover cover={p.cover} showcase={p.showcase} note={p.coverNote} allowStill={!p.deepDives?.some((d) => d.demo === p.showcase)} />
       <DetailBody
+        lead={
+          p.story && (
+            <>
+              {p.story.modules && <StoryModules modules={p.story.modules} />}
+              {p.story.impact && <StoryImpact impact={p.story.impact} />}
+            </>
+          )
+        }
         sections={p.story ? storySections(p, roles) : p.aiStory ? aiStorySections(p, roles) : p.fieldStory ? fieldStorySections(p, roles) : p.rdStory ? rdStorySections(p, roles) : sections}
       />
       <PageFooterNav

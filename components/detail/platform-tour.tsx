@@ -18,7 +18,7 @@ export function PlatformTour({ featured, more }: { featured: Item[]; more: Item[
   const [open, setOpen] = useState<number | null>(null);
 
   const tile = (it: Item, i: number, small: boolean) => (
-    <figure key={it.media.id} data-reveal>
+    <figure key={it.media.id} id={`screen-${it.media.id}`} data-reveal className="scroll-mt-[calc(var(--nav-h)+1.5rem)]">
       <button
         type="button"
         onClick={() => setOpen(i)}

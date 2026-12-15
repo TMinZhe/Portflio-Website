@@ -1,16 +1,14 @@
-import { todo, type Text } from "./types";
+import { type Text } from "./types";
 
 /**
- * About section, one paragraph per entry. Only confirmed facts are written
- * out; anything that needs your own words is a todo() and is not shown until
- * you replace it.
+ * About section, one paragraph per entry. The first paragraph is shown as
+ * the larger lead.
  */
 export const about: { paragraphs: Text[] } = {
   paragraphs: [
-    "Most of what I've built has had to work for people outside a classroom: a kiosk at a nine-day international event, a platform a chain of stores runs on, an assistant staff ask every day.",
-    "It started at Temasek Polytechnic, where I studied Computer Engineering and led the three-person team behind Scantry, a QR and face-verification kiosk used for meal access at WorldSkills ASEAN Singapore 2023. Since then the work has moved into software businesses run on: quality inspection and inventory workflows at Collins Aerospace, a risk-management platform for a corporate client at 8pi BizSolutions, and retail operations and applied AI at Unistop Tech.",
-    "Those projects taught me that the hard part is usually around the clever bit: stores that go offline, the checks around a language model, a name that doesn't fit on a kiosk screen. I'm now reading Computer Science at the National University of Singapore.",
-    todo("What draws you to this kind of work, in your own words"),
-    todo("What you want to work on next"),
+    "I'm Min Zhe, a Computer Science student at NUS and an AI engineer at Unistop Tech. Most of what I've built is used by real people, not graded in a classroom.",
+    "I started at Temasek Polytechnic in Computer Engineering. There I led a three-person team that built Scantry, a QR and face-verification kiosk used for meal access at WorldSkills ASEAN Singapore 2023. After that I worked on quality-inspection and inventory workflows at Collins Aerospace and a risk-management platform for a corporate client at 8pi BizSolutions. Now I'm building the back office and the AI assistant that Unistop's stores depend on.",
+    "Moving between hardware, networks and AI has shown me what I want to do next: applied AI on top of solid engineering. I've watched a language model look great in a demo and then trip over messy store data. So the AI I care about is the kind a business can actually rely on. It has clear rules around it, it admits what it doesn't know, and it runs on systems that keep going when a store drops offline.",
+    "I'm looking for software engineering and applied AI internships where the work reaches real users. If that sounds like your team, I'd like to hear from you.",
   ],
 };

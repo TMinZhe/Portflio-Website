@@ -143,6 +143,8 @@ export type EngineeringChallenge = {
  */
 export type Outcome = {
   kind: "scope" | "measured" | "capability";
+  /** Small heading over the figure, e.g. "Reliability". Defaults to the kind's label. */
+  eyebrow?: string;
   label: Text;
   /** Short figure shown large, e.g. "13". */
   value?: string;
@@ -176,8 +178,10 @@ export type Experience = {
   contributions: Contribution[];
   /** Only tools actually used in this role. */
   technologies: Text[];
-  /** What was challenging and what you learned. */
+  /** What was challenging and what you learned, shown as the Reflection section. */
   lessons: Text[];
+  /** Optional heading over the Reflection section, e.g. "How I got here". */
+  lessonsHeading?: string;
   outcomes: Outcome[];
   cover?: PortfolioMedia;
   gallery: PortfolioMedia[];
@@ -293,6 +297,16 @@ export type VisionItem = { idea: string; why: string; enabledBy: string };
 export type CaseStudyStory = {
   /** Two or three sentences: why the system matters to the business. */
   purpose: string[];
+  /**
+   * Unnumbered grid before `impact`: the platform's modules, each with one line
+   * and a link to its screen in the tour or its decision.
+   */
+  modules?: { title: string; items: { name: string; text: string; link: { label: string; href: string } }[] };
+  /**
+   * Unnumbered block between the hero and the first chapter: what changed for
+   * the business, each line linking to the decision or chapter behind it.
+   */
+  impact?: { title: string; items: { title: string; text: string; links: { label: string; href: string }[] }[]; note: string };
   /** What could go wrong, each with a short bold lead. */
   problemPoints: { title: string; text: string }[];
   /** Media ids (from `walkthrough`) shown large in the tour; the rest go in a gallery. */
@@ -411,6 +425,8 @@ export type Project = {
   summary: string;
   /** Hero line under the title. */
   headline?: string;
+  /** Supporting line under the hero headline. */
+  subheadline?: string;
   /** Homepage line under the title (falls back to problemLine). */
   homeHeadline?: string;
   /** Up to three engineering highlights for the homepage. */

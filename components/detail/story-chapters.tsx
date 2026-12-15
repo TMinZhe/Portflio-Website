@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import type { Experience, Project, StoryDemo } from "@/content/types";
+import type { CaseStudyStory, Experience, Project, StoryDemo } from "@/content/types";
 import { experienceHref, known, knownList, visibleMedia } from "@/lib/content";
 import { formatRange } from "@/lib/format";
 import { demos } from "@/components/showcases/demos";
@@ -100,6 +100,64 @@ function Anatomy({ a }: { a: StoryDemo["anatomy"] }) {
         <dd>{a.evidence}</dd>
       </div>
     </dl>
+  );
+}
+
+/** Unnumbered grid before the impact block: one line per module, each linked to its screen or decision. */
+export function StoryModules({ modules }: { modules: NonNullable<CaseStudyStory["modules"]> }) {
+  return (
+    <section aria-labelledby="modules-title" className="border-t border-line pb-[clamp(3.5rem,7vw,6rem)] pt-6">
+      <h2 id="modules-title" className="t-h3 mb-6">
+        {modules.title}
+      </h2>
+      <ul className="grid gap-x-8 sm:grid-cols-2">
+        {modules.items.map((m) => (
+          <li key={m.name} className="border-t border-line pt-3">
+            <p className="text-[0.9375rem] font-medium leading-snug">{m.name}</p>
+            <p className="mt-1 text-[0.875rem] text-ink-2">{m.text}</p>
+            <a
+              href={m.link.href}
+              className="t-meta inline-flex min-h-11 items-center gap-1.5 text-ice underline-offset-4 hover:underline"
+            >
+              <ArrowRight size={14} aria-hidden />
+              {m.link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Unnumbered block before the first chapter: what changed for the business, each line linked to the decision behind it. */
+export function StoryImpact({ impact }: { impact: NonNullable<CaseStudyStory["impact"]> }) {
+  return (
+    <section aria-labelledby="impact-title" className="border-t border-line pb-[clamp(3.5rem,7vw,6rem)] pt-6">
+      <h2 id="impact-title" className="t-h3 mb-8">
+        {impact.title}
+      </h2>
+      <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        {impact.items.map((it) => (
+          <li key={it.title} data-reveal className="border-l-2 border-lime pl-4">
+            <p className="font-medium">{it.title}</p>
+            <p className="mt-1 text-[0.9375rem] text-ink-2">{it.text}</p>
+            <p className="mt-1 flex flex-wrap gap-x-4">
+              {it.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="t-meta inline-flex min-h-11 items-center gap-1.5 text-ice underline-offset-4 hover:underline"
+                >
+                  <ArrowRight size={14} aria-hidden />
+                  {l.label}
+                </a>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 max-w-[62ch] text-[0.8125rem] text-ink-2">{impact.note}</p>
+    </section>
   );
 }
 

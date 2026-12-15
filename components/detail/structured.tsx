@@ -118,7 +118,7 @@ export function OutcomeList({ outcomes, note = true }: { outcomes: Outcome[]; /*
       <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
         {outcomes.map((o, i) => (
           <li key={i} data-reveal className="border-t border-line pt-4">
-            <p className="t-meta">{kindLabel[o.kind]}</p>
+            <p className="t-meta">{o.eyebrow ?? kindLabel[o.kind]}</p>
             {o.value && (
               <p className="mt-3 font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none tracking-[var(--track-display)]">
                 {o.value}

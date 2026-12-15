@@ -15,10 +15,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * The reading column of a detail page: sticky contents on desktop, a collapsed
- * "On this page" list on smaller screens, and numbered sections. Sections
+ * "On this page" list on smaller screens, an optional unnumbered lead block,
+ * and numbered sections. Sections
  * without a body are dropped before numbering, so no empty headings render.
  */
-export function DetailBody({ sections }: { sections: DetailSection[] }) {
+export function DetailBody({ sections, lead }: { sections: DetailSection[]; lead?: ReactNode }) {
   const shown = sections.filter((s) => s.body);
   const items = shown.map((s, i) => ({ id: s.id, label: s.title, n: pad(i + 1) }));
 
@@ -28,6 +29,7 @@ export function DetailBody({ sections }: { sections: DetailSection[] }) {
       <Toc items={items} />
 
       <div className="col-span-full lg:col-span-8 lg:col-start-5">
+        {lead}
         <details className="group mb-10 rounded-[var(--r-md)] bg-graphite lg:hidden">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 font-medium [&::-webkit-details-marker]:hidden">
             On this page

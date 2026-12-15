@@ -18,7 +18,7 @@ export default function ProjectsIndex() {
       <header className="shell pt-[calc(var(--nav-h)+clamp(2rem,6vh,4.5rem))]">
         <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] text-ink-2 transition-colors hover:text-ink">
           <ArrowLeft size={16} aria-hidden />
-          Selected work
+          Shipped work
         </Link>
         <h1 className="t-h1 mt-6">Projects</h1>
         <p className="t-lead mt-5 max-w-[52ch]">
